@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast Weather</title>
+  <meta
+    name="description"
+    content="A modern glassmorphism weather forecast app with city search, geolocation, and a 5-day outlook."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-clear">
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+
+  <main class="app-shell">
+    <header class="topbar glass">
+      <div>
+        <p class="eyebrow">Operations Weather</p>
+        <h1 class="brand">Weather Desk</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <form class="search-form" id="searchForm">
+          <label class="sr-only" for="cityInput">Search city</label>
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            id="cityInput"
+            type="text"
+            placeholder="Search city or region"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <button class="ghost-button" id="locationButton" type="button">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          Use my location
+        </button>
+
+        <div class="unit-toggle glass-soft" role="group" aria-label="Temperature unit">
+          <button class="unit-button is-active" data-unit="C" type="button">&deg;C</button>
+          <button class="unit-button" data-unit="F" type="button">&deg;F</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero glass">
+      <div class="hero-copy">
+        <p class="eyebrow">Current conditions</p>
+        <h2 id="locationName">New Delhi, IN</h2>
+        <p class="hero-date" id="heroDate">Loading latest forecast...</p>
+
+        <div class="hero-temperature-row">
+          <div class="condition-icon current-icon" id="currentIcon" aria-hidden="true"></div>
+
+          <div>
+            <div class="temperature-wrap">
+              <span class="current-temp" id="currentTemp">--</span>
+              <span class="condition-chip" id="conditionText">Waiting for weather data</span>
+            </div>
+            <p class="hero-summary" id="conditionDescription">
+              Search for a city or use your location to view the latest forecast.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="stat-spotlight glass-soft">
+          <span class="spotlight-label">Feels Like</span>
+          <strong id="feelsLikeValue">--</strong>
+        </div>
+
+        <div class="today-highlight glass-soft">
+          <p class="eyebrow">Today Range</p>
+          <div class="highlight-range">
+            <span id="todayHigh">--</span>
+            <span class="range-separator"></span>
+            <span id="todayLow">--</span>
+          </div>
+          <p id="todayPhrase">Updated in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <article class="detail-card glass">
+        <span class="detail-icon"><i class="fa-solid fa-droplet"></i></span>
+        <p class="detail-title">Humidity</p>
+        <strong id="humidityValue">--</strong>
+      </article>
+
+      <article class="detail-card glass">
+        <span class="detail-icon"><i class="fa-solid fa-wind"></i></span>
+        <p class="detail-title">Wind Speed</p>
+        <strong id="windValue">--</strong>
+      </article>
+
+      <article class="detail-card glass">
+        <span class="detail-icon"><i class="fa-solid fa-sun"></i></span>
+        <p class="detail-title">Sunrise</p>
+        <strong id="sunriseValue">--</strong>
+      </article>
+
+      <article class="detail-card glass">
+        <span class="detail-icon"><i class="fa-solid fa-moon"></i></span>
+        <p class="detail-title">Sunset</p>
+        <strong id="sunsetValue">--</strong>
+      </article>
+    </section>
+
+    <section class="forecast-section glass">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">5 Day Forecast</p>
+          <h3>Forecast</h3>
+        </div>
+        <p class="status-text" id="statusText" aria-live="polite"></p>
+      </div>
+
+      <div class="forecast-row" id="forecastRow"></div>
+    </section>
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loader-card glass">
+      <div class="spinner"></div>
+      <p>Fetching the latest forecast...</p>
+    </div>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
